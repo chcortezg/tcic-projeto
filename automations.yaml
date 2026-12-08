@@ -1,0 +1,15 @@
+- id: quarto_gamer_alerta_30
+  alias: Quarto Gamer - alerta fixo de calor
+  mode: single
+  triggers:
+    - trigger: template
+      value_template: "{{ states('sensor.quarto_temperatura') | float(-100) >= 30 }}"
+  actions:
+    - action: mqtt.publish
+      data:
+        topic: bot/saida
+        qos: 1
+        retain: false
+        payload: >-
+          {{ {'kind': 'alert', 'text': 'Alerta: o quarto chegou a ' ~
+          states('sensor.quarto_temperatura') ~ ' °C (limiar de 30 °C).'} | to_json }}

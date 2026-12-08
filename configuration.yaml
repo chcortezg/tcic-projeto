@@ -1,0 +1,17 @@
+frontend:
+config:
+api:
+history:
+recorder:
+homeassistant:
+  name: Quarto Gamer
+  time_zone: America/Fortaleza
+automation: !include automations.yaml
+lovelace:
+  dashboards:
+    quarto-gamer:
+      mode: yaml
+      filename: dashboard.yaml
+      title: Quarto Gamer
+      icon: mdi:gamepad-variant
+      show_in_sidebar: true

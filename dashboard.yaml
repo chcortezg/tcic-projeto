@@ -1,0 +1,32 @@
+title: Guardião do Quarto Gamer
+views:
+  - title: Quarto
+    path: quarto
+    cards:
+      - type: entities
+        title: Ambiente e modo automático
+        entities:
+          - entity: sensor.quarto_temperatura
+            name: Temperatura
+          - entity: sensor.quarto_umidade
+            name: Umidade
+          - entity: switch.quarto_ausente
+            name: Modo ausente
+      - type: thermostat
+        entity: climate.quarto_ar
+        name: Ar-condicionado virtual
+      - type: history-graph
+        title: Temperatura e umidade
+        hours_to_show: 1
+        entities:
+          - sensor.quarto_temperatura
+          - sensor.quarto_umidade
+      - type: entities
+        title: Simulação
+        entities:
+          - entity: sensor.quarto_cenario
+            name: Cenário atual
+          - entity: button.quarto_onda_calor
+            name: Onda de calor
+          - entity: button.quarto_normalizar
+            name: Normalizar

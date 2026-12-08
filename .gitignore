@@ -1,0 +1,13 @@
+.env
+.secrets/
+*.bak
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.wwebjs_auth/
+.wwebjs_cache/
+*.sqlite*
+ha/*
+!ha/*.yaml
+ha/secrets.yaml

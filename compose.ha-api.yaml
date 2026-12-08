@@ -1,0 +1,10 @@
+services:
+  app:
+    environment:
+      HA_URL: http://homeassistant:8123
+      HA_TOKEN_FILE: /run/secrets/ha_token
+    secrets:
+      - ha_token
+secrets:
+  ha_token:
+    file: ./.secrets/ha_token

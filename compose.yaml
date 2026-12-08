@@ -1,0 +1,50 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.0
+    ports:
+      - "127.0.0.1:8123:8123"
+    volumes:
+      - ./ha:/config
+    environment:
+      TZ: America/Fortaleza
+    depends_on: [mosquitto]
+    restart: unless-stopped
+  app:
+    build: .
+    environment:
+      MQTT_HOST: mosquitto
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+      OPERATOR: ${OPERATOR:-demo}
+      DB: /data/quarto.sqlite
+    volumes:
+      - dados:/data
+    depends_on: [mosquitto]
+    restart: unless-stopped
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ia]
+    restart: unless-stopped
+    volumes:
+      - modelos:/root/.ollama
+  whatsapp:
+    build: ./bot
+    profiles: [whatsapp]
+    environment:
+      MQTT_HOST: mosquitto
+      OPERATOR: ${OPERATOR:-demo}
+      WA_SELF: ${WA_SELF:-1}
+    volumes:
+      - sessao:/app/.wwebjs_auth
+    depends_on: [mosquitto]
+    init: true
+    restart: unless-stopped
+volumes:
+  dados:
+  modelos:
+  sessao:
